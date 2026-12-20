@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-terminal-bg: #0a0c0a;
+  --color-terminal-surface: #121612;
+  --color-terminal-surface-raised: #171d17;
+  --color-terminal-border: #263326;
+  --color-terminal-border-strong: #374a37;
+  --color-phosphor: #39ff14;
+  --color-phosphor-muted: #22c55e;
+  --color-stamp-amber: #d99b26;
+  --color-stamp-red: #c94a3a;
+}
+
+@layer base {
+  html {
+    background-color: #0a0c0a;
+    color: #d8e3d8;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0c0a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dark CRT scanline texture overlay */
+  .crt-scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.16) 2px,
+      rgba(0, 0, 0, 0.16) 3px
+    );
+  }
+
+  /* Custom restrained dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0c0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #263326;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #374a37;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

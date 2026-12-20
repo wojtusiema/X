@@ -1,0 +1,6 @@
+{
+  "name": "KRYPTYDOZOOLOGIA",
+  "description": "Prywatny, humorystyczny katalog dziwnych zdjęć znajomych i raportów z obserwacji anomalii w stylu tajnych akt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
